@@ -73,6 +73,8 @@
                   data-botpoison-public-key="{{ .Params.form.botpoison }}"
                   method="POST"
                 >
+                  <!-- Honeypot -->
+                  <input type="checkbox" name="_honeypot" style="display: none" tabindex="-1" autocomplete="off" />
                   <div class="col-12">
                     <div class="form-floating">
                       <input

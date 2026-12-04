@@ -19,10 +19,12 @@ output:
 pre-commit:
   parallel: false
   jobs:
-    - name: taplo
+    - name: toml format
       glob: "*.toml"
       stage_fixed: true
-      run: pixi {run} taplo {staged_files}
+      skip:
+        - run: test "${CI:-0}" -eq 1
+      run: pixi {run} toml-format {staged_files}
 
     - name: prettier check
       glob: "*.{css,scss,html,js,json,jsonc,md,yaml,yml}"
