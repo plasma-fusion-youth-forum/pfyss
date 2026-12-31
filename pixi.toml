@@ -59,8 +59,8 @@ description = "🚀 Get started with the development environment"
 
 [dependencies]
 nodejs = "*"
-hugo = ">=0.145.0,<0.146"
-dart-sass = ">=1.90,<2"
+hugo = ">=0.173.2,<0.174"
+dart-sass = ">=2.3,<3"
 
 # === Linting feature ===
 [feature.lint.dependencies]
