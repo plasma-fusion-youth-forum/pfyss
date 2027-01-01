@@ -59,7 +59,7 @@
         <!-- Contact form -->
         {{ if .Params.form.enable }}
           <div class="col-xl-6 col-lg-7 offset-xl-2">
-            <div class="card border-light shadow-lg py-3 p-sm-4 p-md-5" data-aos="fade-up" data-aos-delay="200">
+            <div class="card border-light shadow-lg py-3 p-sm-3 p-md-3" data-aos="fade-up" data-aos-delay="200">
               <div class="bg-dark position-absolute top-0 start-0 w-100 h-100 rounded-3 d-none d-dark-mode-block"></div>
               <div class="card-body position-relative zindex-2">
                 <h2 class="card-title mb-4">お問い合わせフォーム</h2>
@@ -118,7 +118,15 @@
                     </div>
                   </div>
                   <div class="col-12 pt-2 pt-sm-3">
-                    <button type="submit" class="btn btn-lg btn-primary w-100 w-sm-auto">送信</button>
+                    <div class="d-flex flex-row align-items-center gap-3 flex-wrap">
+                      <button type="submit" class="btn btn-lg btn-primary w-100 w-sm-auto">送信</button>
+                      <!-- reCAPTCHA -->
+                      <div
+                        class="g-recaptcha"
+                        flex-shrink-0
+                        data-sitekey="6LdRUEguAAAAAAdlkSSVgCA1QZxSFY6ea5L5OGpH"
+                      ></div>
+                    </div>
                   </div>
                   <!-- Setting of Redirecting to thanks page  -->
                   <input type="hidden" name="_redirect" value="{{ absURL "/contact-thanks" }}" />
@@ -129,12 +137,14 @@
         {{ end }}
       </div>
     </div>
-    <div class="position-absolute bottom-0 start-0 w-100 bg-light" style="height: 14rem"></div>
+    <div class="position-absolute bottom-0 start-0 w-100 bg-light" style="height: 1rem"></div>
   </section>
 {{ end }}
 
 {{/* Define Scripts for forms */}}
 {{ define "scripts" }}
   <!-- Spam protection using Botpoison (https://botpoison.com) -->
-  <script src="https://unpkg.com/@botpoison/browser" async></script>
+  {{/* <script src="https://unpkg.com/@botpoison/browser" async></script> */}}
+  <!-- Spam protection using Google reCAPTCHA (https://developers.google.com/recaptcha/docs/versions?hl=ja) -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 {{ end }}
